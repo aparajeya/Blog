@@ -8,4 +8,5 @@ class User(Base):
     email = Column(String, unique=True, index=True)
     hashed_password = Column(String, nullable=True)
     auth_provider = Column(String, default="local")
+    role = Column(String, default="user")
     provider_id = Column(String, nullable=True)

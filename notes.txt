@@ -1,0 +1,156 @@
+✅ What is a Context Manager?
+A context manager is an object that manages setup and cleanup of resources automatically using the with statement.
+
+✅ Why Use Context Managers?
+✔ Prevent resource leaks
+✔ Cleaner & readable code
+✔ Automatic cleanup even if errors occur
+✔ Replaces try-finally blocks
+
+✅ Basic Syntax
+with resource as variable:
+    # use resource
+
+✅ Most Common Example — Files
+with open("file.txt", "r") as f:
+    data = f.read()
+
+👉 File automatically closes after block.
+
+✅ What Happens Internally?
+Context managers implement:
+__enter__() → runs at start
+__exit__() → runs at end (cleanup)
+
+✅ Equivalent Without with
+f = open("file.txt")
+try:
+    data = f.read()
+finally:
+    f.close()
+
+✅ Creating Custom Context Manager (Class Based)
+class Demo:
+    def __enter__(self):
+        print("Start")
+    
+    def __exit__(self, exc_type, exc, tb):
+        print("End")
+
+with Demo():
+    print("Inside")
+
+Output:
+
+Start
+Inside
+End
+
+✅ Real World Use Cases
+
+✔ File handling
+✔ Database sessions
+✔ Locks (thread safety)
+✔ Network connections
+✔ Transactions
+✔ Temporary resources
+
+
+✅ Lock Example
+import threading
+lock = threading.Lock()
+with lock:
+    print("Thread safe")
+
+⭐ Golden Rule
+👉 Use context managers whenever a resource needs:
+✔ Opening & closing
+✔ Acquiring & releasing
+✔ Starting & cleaning up
+
+
+
+
+OAUTH2 SCHEME
+1️⃣ What Google OAuth2 actually does (FastAPI context)
+
+High level flow:
+
+Your frontend redirects the user to Google login
+
+User logs in + consents
+
+Google redirects back to your FastAPI backend with a code
+
+Backend exchanges code → access_token
+
+Backend fetches user profile (email, name)
+
+You create / fetch user in DB
+
+You issue your own JWT (important!)
+
+👉 Never use Google access token as your app’s auth token
+
+
+
+COOKIE MASTERCLASS
+
+What if for a single domain, I store more than 1 cookie? all cookies will be attached with every outgoing request??
+
+Short answer
+
+Yes.
+All cookies whose rules match the request will be attached to that request.
+But “match” is the key word — not every cookie is sent every time.
+
+For a single domain, the browser can store many cookies:
+
+yourapp.com:
+  oauth_state=ABC
+  session=XYZ
+  theme=dark
+  csrftoken=123
+
+
+On every outgoing request, the browser asks:
+“Which of my cookies are allowed to go with THIS request?”
+
+Example: multiple cookies, same domain
+
+Assume your browser has stored:
+
+Domain: yourapp.com
+Cookie A: session=abc123; Path=/
+Cookie B: oauth_state=xyz999; Path=/google
+Cookie C: theme=dark; Path=/
+
+Request 1
+GET https://yourapp.com/google/callback
+
+Browser sends:
+
+Cookie: session=abc123; oauth_state=xyz999; theme=dark
+
+✔ All paths match
+✔ Same domain
+✔ SameSite rules allow it
+
+Request 2
+GET https://yourapp.com/profile
+
+
+Browser sends:
+Cookie: session=abc123; theme=dark
+
+❌ oauth_state not sent (Path=/google doesn’t match)
+
+
+HTTP ONLY COOKIE : Why its called httponly cookie?
+“Because cookies are attached at the HTTP layer and the entire HTTP request is encrypted by HTTPS,
+a network attacker cannot read my outgoing request or cookies — assuming TLS is not compromised.”
+This http only cookie is stored in the browser cookie 
+HTTPS protects: Network attackers
+
+HttpOnly protects: XSS attackers (JavaScript execution)
+

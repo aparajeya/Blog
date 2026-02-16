@@ -1,13 +1,14 @@
 fastapi 
 uvicorn[standard]
 sqlalchemy 
-psycopg2-binary
 asyncpg 
 alembic 
-passlib[bcrypt] 
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
 python-jose 
 authlib 
 python-multipart
 pydantic[email]
 pydantic
-
+httpx 
+requests
